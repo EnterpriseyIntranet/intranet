@@ -78,12 +78,20 @@ services:
       - "1184:1184"
       - "1185:1185"
       - "1186:1186"
+      - "2281:2281"
+      - "2282:2282"
+      - "2283:2283"
+      - "2284:2284"
+      - "2285:2285"
+      - "2286:2286"
     environment:
       - NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
     volumes:
       - ./data/next/data/html:/srv/static/next:ro,z
+      - ./data/gateway/certs:/etc/nginx/certs:ro,Z
       - ./config/gateway/conf.d:/etc/nginx/conf.d:rw,Z  # <<< needs to be rw because of templates generating config files
       - ./config/gateway/templates:/etc/nginx/templates:ro,Z
+      - ./config/gateway/localhost-ssl.conf:/etc/nginx/localhost-ssl.conf:ro,Z
     depends_on:
       - bureau
       - keycloak
@@ -133,7 +141,7 @@ services:
     volumes:
       - ./data/rocket/uploads:/app/bundle/programs/server/uploads/:Z
     environment:
-      - ROOT_URL=http://localhost:1182
+      - ROOT_URL=https://localhost:2282
       - MONGO_URL=mongodb://db:27017/rocketchat?replicaSet=rs0&directConnection=true
       - MONGO_OPLOG_URL=mongodb://db:27017/local?replicaSet=rs0&directConnection=true
 
@@ -246,7 +254,7 @@ services:
       - KC_DB_URL=jdbc:postgresql://db:5432/$KEYCLOAK_POSTGRES_DB
       - KC_DB_USERNAME=$KEYCLOAK_POSTGRES_USER
       - KC_DB_PASSWORD=$KEYCLOAK_POSTGRES_PASSWORD
-      - KC_HOSTNAME=http://localhost:1184
+      - KC_HOSTNAME=https://localhost:2284
       - KC_PROXY_HEADERS=xforwarded
       - KC_HTTP_ENABLED=true
       - DB_VENDOR=postgres
