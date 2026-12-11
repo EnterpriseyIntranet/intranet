@@ -32,14 +32,14 @@ Namely:
 
 Service proxying is configured in [config/gateway/conf.d](config/gateway/conf.d).
 
-| Service name | Port |
-| --- | --- |
-| Nextcloud | [1181](http://localhost:1181) |
-| Rocket.Chat | [1182](http://localhost:1182) |
-| phpLDAPadmin | [1183](http://localhost:1183) |
-| Keycloak | [1184](http://localhost:1184) |
-| Bureau | [1185](http://localhost:1185) |
-| Redmine | [1186](http://localhost:1186) |
+| Service name | HTTP port | HTTPS port |
+| --- | --- | --- |
+| Nextcloud | [1181](http://localhost:1181) | [2281](https://localhost:2281) |
+| Rocket.Chat | [1182](http://localhost:1182) | [2282](https://localhost:2282) |
+| phpLDAPadmin | [1183](http://localhost:1183) | [2283](https://localhost:2283) |
+| Keycloak | [1184](http://localhost:1184) | [2284](https://localhost:2284) |
+| Bureau | [1185](http://localhost:1185) | [2285](https://localhost:2285) |
+| Redmine | [1186](http://localhost:1186) | [2286](https://localhost:2286) |
 
 
 ### Nextcloud

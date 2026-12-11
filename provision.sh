@@ -27,11 +27,11 @@ KCADM_PATH=/opt/keycloak/bin/kcadm.sh
 # yes if we are testing things locally, i.e. without a real domain
 if test "$DOMAINNAME" = localhost; then
 	LOCAL_SETUP=yes
-	NEXTCLOUD_ROOT_URI=http://localhost:1181
-	ROCKETCHAT_ROOT_URI=http://localhost:1182
-	KEYCLOAK_ROOT_URI=http://localhost:1184
-	BUREAU_ROOT_URI=http://localhost:1185
-	REDMINE_ROOT_URI=http://localhost:1186
+	NEXTCLOUD_ROOT_URI=https://localhost:2281
+	ROCKETCHAT_ROOT_URI=https://localhost:2282
+	KEYCLOAK_ROOT_URI=https://localhost:2284
+	BUREAU_ROOT_URI=https://localhost:2285
+	REDMINE_ROOT_URI=https://localhost:2286
 	COLLABORA_ROOT_URI=http://localhost:9999
 	TEAP_ROOT_URI=http://localhost:9999
 else
@@ -1024,4 +1024,20 @@ EOF
 		# The container may not even exist, so at least the move should succeed
 		mv "$_tmpfname" "$DATADIR/redmine/saml.rb"
 	fi
+}
+
+function generate_https_certs {
+    if ! [ -f "$(mkcert -CAROOT)/rootCA.pem" ]; then
+      echo "Installing mkcert local Root CA..."
+      mkcert -install
+    fi
+    CERTDIR='data/gateway/certs'
+    CERTFILE="$CERTDIR/localhost.pem"
+    KEYFILE="$CERTDIR/localhost-key.pem"
+
+    if [[ ! -f "$CERTFILE" || ! -f "$KEYFILE" ]]; then
+        echo "Generating local HTTPS certificates..."
+        mkdir -p "$CERTDIR"
+        mkcert -cert-file "$CERTFILE" -key-file "$KEYFILE" localhost 127.0.0.1 ::1
+    fi
 }
