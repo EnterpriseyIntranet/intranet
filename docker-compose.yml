@@ -91,7 +91,6 @@ services:
       - ./data/gateway/certs:/etc/nginx/certs:ro,Z
       - ./config/gateway/conf.d:/etc/nginx/conf.d:rw,Z  # <<< needs to be rw because of templates generating config files
       - ./config/gateway/templates:/etc/nginx/templates:ro,Z
-      - ./config/gateway/localhost-ssl.conf:/etc/nginx/localhost-ssl.conf:ro,Z
     depends_on:
       - bureau
       - keycloak
