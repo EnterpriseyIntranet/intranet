@@ -57,6 +57,7 @@ configure_nextcloud_saml_certs
 docker compose up -d --wait redmine
 configure_redmine
 
+generate_https_certs
 docker compose up -d gateway
 docker compose restart gateway
 
