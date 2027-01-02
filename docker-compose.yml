@@ -122,9 +122,9 @@ services:
       resources:
         limits:
           cpus: '0.40'
-          memory: 500M
+          memory: 550M
         reservations:
-          memory: 400M
+          memory: 450M
     healthcheck:
       test: ["CMD-SHELL", "mongosh --eval 'db.adminCommand(\"ping\")' --quiet || exit 1"]
       interval: 10s
