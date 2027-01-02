@@ -109,7 +109,7 @@ services:
       - frontend
 
   mongo-rocket:
-    image: mongo:6.0
+    image: mongo:8.3
     volumes:
       - ./data/rocket/mongo:/data/db:Z
     restart: unless-stopped
@@ -122,9 +122,9 @@ services:
       resources:
         limits:
           cpus: '0.40'
-          memory: 500M
+          memory: 550M
         reservations:
-          memory: 400M
+          memory: 450M
     healthcheck:
       test: ["CMD-SHELL", "mongosh --eval 'db.adminCommand(\"ping\")' --quiet || exit 1"]
       interval: 10s
@@ -136,7 +136,7 @@ services:
           - db
 
   rocketchat:
-    image: rocket.chat:6.13.1
+    image: rocket.chat:8.9
     volumes:
       - ./data/rocket/uploads:/app/bundle/programs/server/uploads/:Z
     environment:
@@ -149,6 +149,7 @@ services:
       - ADMIN_USERNAME=$ADMIN_USERNAME
       - ADMIN_PASS=$ADMIN_PASSWORD
       - Accounts_UseDNSDomainCheck=false
+      - HTTP_FORWARDED_COUNT=1 # Number of trusted proxies; required for correct client IP detection
       - OVERWRITE_SETTING_Show_Setup_Wizard=completed
     command: bash -c 'for i in `seq 1 30`; do node main.js && s=$$? && break || s=$$?; echo "Tried $$i times. Waiting 5 secs..."; sleep 5; done; (exit $$s)'
     depends_on:
@@ -158,7 +159,7 @@ services:
       resources:
         limits:
           cpus: '0.90'
-          memory: 1G
+          memory: 1.5G
         reservations:
           memory: 900M
     networks:

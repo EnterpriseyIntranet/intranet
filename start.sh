@@ -65,6 +65,9 @@ bureau_exec_flask bootstrap
 
 docker compose restart bureau
 
+# Without this restart, the SAML login button is missing after initial startup
+docker compose restart rocketchat
+
 docker compose restart gateway
 
 echo Now generate an invite link for an admin user of a username of your choice:
