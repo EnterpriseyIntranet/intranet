@@ -3,11 +3,13 @@ services:
     image: postgres:$POSTGRES_MAJOR-alpine
     restart: unless-stopped
     volumes:
-      - ./data/next/db:/var/lib/postgresql/data:Z
+      - ./data/next/db:/var/lib/postgresql:Z
     environment:
       - POSTGRES_PASSWORD=$NEXT_POSTGRES_PASSWORD
       - POSTGRES_DB=$NEXT_POSTGRES_DB
       - POSTGRES_USER=$NEXT_POSTGRES_USER
+      # Temporary measure before PG>17 becomes common
+      - PGDATA=/var/lib/postgresql/$POSTGRES_MAJOR/docker
     deploy:
       resources:
         limits:
@@ -224,11 +226,13 @@ services:
   db-keycloak:
     image: postgres:$POSTGRES_MAJOR-alpine
     volumes:
-      - ./data/keycloak/db:/var/lib/postgresql/data:Z
+      - ./data/keycloak/db:/var/lib/postgresql:Z
     environment:
       - POSTGRES_PASSWORD=$KEYCLOAK_POSTGRES_PASSWORD
       - POSTGRES_DB=$KEYCLOAK_POSTGRES_DB
       - POSTGRES_USER=$KEYCLOAK_POSTGRES_USER
+      # Temporary measure before PG>17 becomes common
+      - PGDATA=/var/lib/postgresql/$POSTGRES_MAJOR/docker
     networks:
       keycloak-backend:
         aliases:
@@ -361,8 +365,10 @@ services:
       - POSTGRES_USER=$REDMINE_POSTGRES_USER
       - POSTGRES_PASSWORD=$REDMINE_POSTGRES_PASSWORD
       - POSTGRES_DB=$REDMINE_POSTGRES_DB
+      # Temporary measure before PG>17 becomes common
+      - PGDATA=/var/lib/postgresql/$POSTGRES_MAJOR/docker
     volumes:
-      - ./data/redmine/db:/var/lib/postgresql/data:Z
+      - ./data/redmine/db:/var/lib/postgresql:Z
     deploy:
       resources:
         limits:
